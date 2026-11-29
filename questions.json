@@ -1,0 +1,158 @@
+[
+    {
+        "id": "1",
+        "topic": "Python",
+        "quiz": "Quiz 1",
+        "text": "Which function displays output on the screen in Python?",
+        "options": {
+            "A": "echo()",
+            "B": "print()",
+            "C": "input()",
+            "D": "show()"
+        },
+        "correct_answer": "B"
+    },
+    {
+        "id": "2",
+        "topic": "Python",
+        "quiz": "Quiz 1",
+        "text": "What is the data type of 3.14 in Python?",
+        "options": {
+            "A": "int",
+            "B": "str",
+            "C": "float",
+            "D": "bool"
+        },
+        "correct_answer": "C"
+    },
+    {
+        "id": "3",
+        "topic": "Python",
+        "quiz": "Quiz 1",
+        "text": "Which string method removes leading and trailing spaces?",
+        "options": {
+            "A": "strip()",
+            "B": "clean()",
+            "C": "upper()",
+            "D": "cut()"
+        },
+        "correct_answer": "A"
+    },
+    {
+        "id": "4",
+        "topic": "Python",
+        "quiz": "Quiz 1",
+        "text": "Which string method converts all letters to uppercase?",
+        "options": {
+            "A": "caps()",
+            "B": "upper()",
+            "C": "big()",
+            "D": "top()"
+        },
+        "correct_answer": "B"
+    },
+    {
+        "id": "5",
+        "topic": "Python",
+        "quiz": "Quiz 2",
+        "text": "Which keyword checks another condition after an if statement?",
+        "options": {
+            "A": "else if",
+            "B": "elseif",
+            "C": "elif",
+            "D": "when"
+        },
+        "correct_answer": "C"
+    },
+    {
+        "id": "6",
+        "topic": "Python",
+        "quiz": "Quiz 2",
+        "text": "Which loop repeats as long as a condition stays True?",
+        "options": {
+            "A": "for",
+            "B": "while",
+            "C": "repeat",
+            "D": "loop"
+        },
+        "correct_answer": "B"
+    },
+    {
+        "id": "7",
+        "topic": "Python",
+        "quiz": "Quiz 2",
+        "text": "Which keyword is used to define a function in Python?",
+        "options": {
+            "A": "func",
+            "B": "define",
+            "C": "def",
+            "D": "function"
+        },
+        "correct_answer": "C"
+    },
+    {
+        "id": "8",
+        "topic": "Python",
+        "quiz": "Quiz 2",
+        "text": "Which built-in function rounds a decimal number?",
+        "options": {
+            "A": "round()",
+            "B": "approx()",
+            "C": "floor()",
+            "D": "short()"
+        },
+        "correct_answer": "A"
+    },
+    {
+        "id": "9",
+        "topic": "Python",
+        "quiz": "Quiz 3",
+        "text": "Which brackets are used to create a list in Python?",
+        "options": {
+            "A": "( )",
+            "B": "{ }",
+            "C": "[ ]",
+            "D": "< >"
+        },
+        "correct_answer": "C"
+    },
+    {
+        "id": "10",
+        "topic": "Python",
+        "quiz": "Quiz 3",
+        "text": "Which data structure stores key-value pairs?",
+        "options": {
+            "A": "list",
+            "B": "tuple",
+            "C": "set",
+            "D": "dict"
+        },
+        "correct_answer": "D"
+    },
+    {
+        "id": "11",
+        "topic": "Python",
+        "quiz": "Quiz 3",
+        "text": "Which collection is ordered and cannot be modified after creation?",
+        "options": {
+            "A": "list",
+            "B": "tuple",
+            "C": "dict",
+            "D": "set"
+        },
+        "correct_answer": "B"
+    },
+    {
+        "id": "12",
+        "topic": "Python",
+        "quiz": "Quiz 3",
+        "text": "Which function returns the number of items in a list?",
+        "options": {
+            "A": "count()",
+            "B": "size()",
+            "C": "len()",
+            "D": "total()"
+        },
+        "correct_answer": "C"
+    }
+]
