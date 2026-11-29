@@ -2,39 +2,27 @@
 
 ## CORE PHILOSOPHY (READ FIRST)
 - **Write the simplest possible code that works with zero bugs.**
-- **No unnecessary features, no decorative banners, no extra helper classes, and no clever tricks.**
-- **Keep the code short, direct, and minimal—just enough to fulfill the 4 assignment requirements cleanly.**
-- Every line must be easy enough for 4 first-year students to trace and explain out loud to their professor.
+- **Every team member is a first-year CS student (CSC 243) who must explain every line of code to the professor.**
+- **Keep everything short, straightforward, and easy to trace—no over-engineering, no complex tricks.**
 
-## Assignment Requirements
-Build a Python Quiz Practice Application using Object-Oriented Programming with two core classes: `Question` and `QuizManager`.
-1. Store at least 8 questions (each with an ID, topic, 4 options A–D, and 1 correct answer). Allow questions to be added and edited.
-2. Let a learner select a topic/quiz and answer all questions in it. Accept only options A to D (do not count invalid input as an answer).
-3. Calculate the score and percentage. Show each incorrect answer alongside the correct answer, and save the learner's latest result and missed question IDs.
-4. Offer a revision quiz using the questions missed in the learner's latest attempt. If there is no previous attempt or no missed questions, display an appropriate message.
+## Official Course Project Requirements
+1. **Console-based Python app** implementing all 4 Quiz Practice features:
+   - Store at least 8 questions (with ID, topic, quiz set, 4 options A–D, and 1 correct answer). Allow adding and editing questions.
+   - Let a learner select the topic (`Python`) and choose among multiple distinct quizzes (`Quiz 1`, `Quiz 2`, `Quiz 3`), answering all questions in randomized order. Accept only `A–D` (invalid input does not count as an answer).
+   - Calculate score and percentage, display each incorrect answer alongside the correct answer, and save the learner's latest result and missed question IDs.
+   - Offer a revision quiz using the questions missed in the learner's latest attempt (or display an appropriate message if there is no previous attempt or no missed questions).
+2. **At least FOUR classes with meaningful methods** (split cleanly across 4 files so each of the 4 team members owns one class/module and 2+ meaningful methods):
+   - `question.py` — Class 1: `Question` (`id`, `topic`, `quiz`, `text`, `options`, `correct_answer`, plus methods `display()`, `to_dict()`, `from_dict()`)
+   - `attempt.py` — Class 2: `QuizAttempt` (`quiz_title`, `score`, `total`, `percentage`, `missed_question_ids`, `incorrect_details`, plus methods `calculate_percentage()`, `display_summary()`, `to_dict()`, `from_dict()`)
+   - `storage.py` — Class 3: `StorageManager` (`questions_file`, `attempt_file`, plus methods `save_questions()`, `load_questions()`, `save_attempt()`, `load_attempt()` using standard `open()` and `json`)
+   - `quiz_manager.py` — Class 4: `QuizManager` (coordinates `Question`, `QuizAttempt`, and `StorageManager` to load/add/edit questions, run randomized quizzes with `A–D` validation, grade attempts, and run revision quizzes)
+   - `main.py` — Simple `while True` terminal menu calling `QuizManager` methods.
+3. **File Saving & Loading:**
+   - Use `StorageManager` with Python's built-in `json` module and `with open(...)` so that default questions are saved on first run, any newly added or edited questions persist across program restarts, and the learner's latest `QuizAttempt` (score, percentage, and missed question IDs) is saved and loaded from disk so the Revision Quiz still works even after closing and reopening the program.
+4. **Input Validation & Core Constructs:**
+   - Validate all menu choices, topic/quiz selections, `A–D` answers, and non-empty IDs/inputs.
+   - Use standard functions, `if/elif/else`, `for`/`while` loops, lists, dictionaries, and classes.
 
-## App Design & Structure
-- **Interface:** Plain terminal / command-line interface using standard `input()` and `print()`.
-- **Topic & Randomization:** Focuses on **Python** as the main topic, containing a pool of 12+ questions across 4–5 quiz sets (or selectable under Python). Use `random.sample()` (or `random.shuffle()`) so each quiz attempt presents randomized questions in a new order.
-- **In-Memory Storage:** Store questions, `latest_result`, and `missed_question_ids` inside `QuizManager` attributes (lists/dictionaries). Do NOT use external files, JSON, or databases.
-- **Menu Separation:** Separate Learner options (Take Quiz, Take Revision Quiz) from Instructor options (Add Question, Edit Question) in the main menu.
-
-## File & Team Division (4 Members)
-- `question.py`: Defines the `Question` class (`__init__`, instance attributes `id`, `topic`, `text`, `options`, `correct_answer`, and a simple display method).
-- `quiz_manager.py`: Defines the `QuizManager` class managing the question list, initial Python questions, adding/editing questions by ID, running randomized quizzes with `A–D` validation, calculating score/percentage, saving `latest_result` and `missed_question_ids`, and running the revision quiz.
-- `main.py`: Simple `while` loop terminal menu that creates a `QuizManager` object and calls its methods.
-
-## Strict Syllabus Constraints
-- **Use ONLY topics from the course syllabus:**
-  - Data types, variables, expressions, `input()`, `print()`, f-strings, `round()`
-  - Decision structures (`if`, `elif`, `else`, `and`/`or`/`not`, `in`)
-  - Repetition structures (`while` loops, `for` loops, nested loops)
-  - Functions (`def`, parameters, `return`) and modular `.py` files
-  - Lists, tuples, strings (`.upper()`, `.strip()`), dictionaries, and sets
-  - Objects and classes (`class`, `__init__`, `self`, instance attributes, methods, `__str__`)
-  - Built-in `random` module (`random.sample()` or `random.shuffle()`)
-- **Strictly EXCLUDE unlearned or complex features:**
-  - NO File I/O (`open()`, `with`, CSV, JSON)
-  - NO `try` / `except` blocks
-  - NO list/dictionary comprehensions, `lambda`, decorators, `*args`/`**kwargs`, or GUI libraries
-  - NO redundant error-checking bloat or over-engineered abstractions—keep every method short, direct
+## Strict Coding Style Constraints
+- **Keep it simple and readable:** Use plain loops, standard conditionals, and clear variable names.
+- **Avoid advanced Python syntax:** Do NOT use list/dictionary comprehensions, `lambda`, decorators, `*args`/`**kwargs`, or GUI libraries.
